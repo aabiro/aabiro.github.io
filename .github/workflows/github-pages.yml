@@ -60,6 +60,7 @@ jobs:
           test -f assets/Aaryn_Biro_Resume.pdf
           test -f favicon.png
           test -f year/index.html
+          test -f assets/engineering-beyond-the-application-short-edition.pdf
           test -f .nojekyll
           grep -q 'application/ld+json' index.html
           grep -q 'og:image' index.html

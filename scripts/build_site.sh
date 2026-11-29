@@ -37,6 +37,9 @@ cp "$ROOT/assets/github_contributions.json" "$SITE/github-contributions.json"
 # 5. Downloadable resume (referenced by the page's download button).
 cp "$ROOT/assets/Aaryn_Biro_Resume.pdf" "$SITE/assets/Aaryn_Biro_Resume.pdf"
 
+# 5b. The short edition of the year in review (a four-page PDF).
+cp "$ROOT/assets/engineering-beyond-the-application-short-edition.pdf" "$SITE/assets/engineering-beyond-the-application-short-edition.pdf"
+
 # 6. The year in review: a standalone page served at /year/.
 cp -R "$ROOT/web/year" "$SITE/year"
 
@@ -44,4 +47,4 @@ cp -R "$ROOT/web/year" "$SITE/year"
 #    .well-known/ and any underscore-prefixed paths.
 touch "$SITE/.nojekyll"
 
-echo "-> built $SITE (index.html + year/ + SEO assets + resume)"
+echo "-> built $SITE (index.html + year/ + SEO assets + resume + short edition)"
