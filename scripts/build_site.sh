@@ -37,7 +37,7 @@ cp "$ROOT/assets/github_contributions.json" "$SITE/github-contributions.json"
 # 5. Downloadable resume (referenced by the page's download button).
 cp "$ROOT/assets/Aaryn_Biro_Resume.pdf" "$SITE/assets/Aaryn_Biro_Resume.pdf"
 
-# 5b. The short edition of the year in review (a four-page PDF).
+# 5b. The short edition of the year in review (a five-page PDF).
 cp "$ROOT/assets/engineering-beyond-the-application-short-edition.pdf" "$SITE/assets/engineering-beyond-the-application-short-edition.pdf"
 
 # 6. The year in review: a standalone page served at /year/.

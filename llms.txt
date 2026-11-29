@@ -16,7 +16,7 @@
 - **Email**: aaryn.alexander@gmail.com
 - **Availability**: Select builds - GPU platforms, AI media, backend, mobile, infra
 - **Resume PDF**: https://aabiro.github.io/assets/Aaryn_Biro_Resume.pdf
-- **The short edition (PDF)**: https://aabiro.github.io/assets/engineering-beyond-the-application-short-edition.pdf - four pages on the year's work
+- **The short edition (PDF)**: https://aabiro.github.io/assets/engineering-beyond-the-application-short-edition.pdf - five pages on the year's work
 
 ## Contact policy
 
@@ -93,7 +93,7 @@ cloud deployment
 - `GET /llms.txt` - this file (human + LLM context)
 - `GET /.well-known/agent.json` - structured portfolio manifest (projects, contact policy)
 - Resume: `/assets/Aaryn_Biro_Resume.pdf`
-- Short edition: `/assets/engineering-beyond-the-application-short-edition.pdf` - the year in review as a four-page PDF
+- Short edition: `/assets/engineering-beyond-the-application-short-edition.pdf` - the year in review as a five-page PDF
 - Year in review: `/year/` - a year of GitHub work (Nov 2025 to Nov 2026) in five illustrated chapters
 
 ## Structured data
