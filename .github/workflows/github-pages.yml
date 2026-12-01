@@ -1,28 +1,16 @@
 name: Verify the published site
 
 # GitHub Pages serves this site from the committed docs/ directory on main, not
-# from an Actions artifact. actions/upload-pages-artifact needs Actions artifact
-# storage, and this account's storage is blocked by billing, so every upload
-# fails with "Artifact storage quota has been hit" after an otherwise green
-# build. Serving docs/ straight from the branch needs no artifact storage and no
-# hosted runner, so a plain `git push` publishes.
+# from an Actions artifact, so a plain `git push` publishes and this workflow
+# deploys nothing. (docs/ became the source while the account's Actions and
+# artifact storage were locked by billing, Oct-Nov 2026.)
 #
 # That leaves CI one job: proving the committed docs/ is what the sources
 # actually build. Nothing else notices when docs/ goes stale, and a stale docs/
 # is a stale site.
 #
-# GitHub-hosted runners are blocked on this account too, so this runs on the
-# sandboxed self-hosted runner from aabiro/xcelsior (scripts/ci-runner/):
-#
-#     XCELSIOR_CI_REPO=aabiro/aabiro.github.io ./scripts/ci-runner/run-runner.sh
-#
-# That runner is ephemeral: it serves one job and exits. A push with no runner up
-# waits in the queue; the site is already live either way, since Pages publishes
-# docs/ without waiting for this.
-#
-# No pull_request trigger, deliberately. This repository is public, and a
-# pull_request trigger on a self-hosted runner lets anyone's pull request run
-# code on it. Pushing to main needs write access, which a fork does not have.
+# No pull_request trigger: pushing to main needs write access, which a fork
+# does not have.
 
 on:
   push:
@@ -37,19 +25,16 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   verify:
-    runs-on: [self-hosted, sandboxed]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Assemble the site into a scratch directory
-        # The resume PDF is not rebuilt here: the runner image has no pandoc and
-        # no sudo, so the committed PDF exported from the DOCX template is what
-        # ships. scripts/build_resume_pdf.sh is a local step.
+        # The resume PDF is not rebuilt here: its line breaks depend on the fonts
+        # of the machine that converts it, so the committed PDF exported from the
+        # DOCX template is what ships. scripts/build_resume_pdf.sh is a local step.
         run: SITE_OUTPUT_DIR="$RUNNER_TEMP/site" bash scripts/build_site.sh
       - name: Verify the build output
         run: |

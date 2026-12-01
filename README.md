@@ -75,28 +75,14 @@ SITE_OUTPUT_DIR="$PWD/docs" bash scripts/build_site.sh
 ```
 
 This used to deploy through Actions, with `actions/upload-pages-artifact` and
-`actions/deploy-pages`. That path is blocked: the upload needs Actions artifact
-storage, which this account's billing has cut off, so the job failed at the
-upload step with "Artifact storage quota has been hit" after an otherwise green
-build. Serving `docs/` from the branch needs no artifact storage and no hosted
-runner, and keeps the same URL.
+`actions/deploy-pages`. Serving `docs/` from the branch replaced that while the
+account's Actions and artifact storage were locked by billing (Oct-Nov 2026);
+it needs no artifact storage and keeps the same URL.
 
 `.github/workflows/github-pages.yml` verifies rather than deploys: it rebuilds
-the site and fails if the committed `docs/` differs from a fresh build, which is
-the only thing that catches a stale `docs/`.
-
-GitHub-hosted runners are blocked on this account too, so that check runs on the
-sandboxed self-hosted runner from `aabiro/xcelsior` (`scripts/ci-runner/`). Start
-one from the xcelsior checkout; it serves the one job and exits:
-
-```sh
-XCELSIOR_CI_REPO=aabiro/aabiro.github.io ./scripts/ci-runner/run-runner.sh
-```
-
-A push with no runner up just queues the check. The site is live either way.
-
-The workflow has no `pull_request` trigger on purpose: on a public repository,
-that trigger would let anyone's pull request run code on the self-hosted runner.
+the site on a GitHub-hosted runner and fails if the committed `docs/` differs
+from a fresh build, which is the only thing that catches a stale `docs/`. The
+site is live either way.
 
 Check out the live site at:
 
