@@ -31,6 +31,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # check_sitemap_lastmod.py dates the site by the last commit touching
+          # its sources; a shallow clone would date it by HEAD instead.
+          fetch-depth: 0
       - name: Assemble the site into a scratch directory
         # The resume PDF is not rebuilt here: its line breaks depend on the fonts
         # of the machine that converts it, so the committed PDF exported from the
