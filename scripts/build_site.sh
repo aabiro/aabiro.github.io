@@ -42,8 +42,8 @@ cp "$ROOT/assets/headshot.JPG" "$SITE/assets/aaryn-biro.jpg"
 # 5b. The short edition of the year in review (a five-page PDF).
 cp "$ROOT/assets/engineering-beyond-the-application-short-edition.pdf" "$SITE/assets/engineering-beyond-the-application-short-edition.pdf"
 
-# 6. The year in review: a standalone page served at /year/.
-cp -R "$ROOT/web/year" "$SITE/year"
+# 6. Standalone writing and engineering case studies.
+cp -R "$ROOT/web/year" "$ROOT/web/work" "$SITE/"
 
 # 7. GitHub Pages runs Jekyll by default; .nojekyll is required to serve
 #    .well-known/ and any underscore-prefixed paths.

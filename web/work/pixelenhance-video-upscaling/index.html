@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qualifying 2× AI video upscaling at PixelEnhance Labs · Aaryn Biro</title>
+  <meta name="description" content="How PixelEnhance Labs uses a signed model registry, blinded visual reviews, and TensorRT canaries to choose and verify a 2× video upscaling release.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://aabiro.github.io/work/pixelenhance-video-upscaling/">
+  <link rel="icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../case-study.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aaryn Biro">
+  <meta property="og:title" content="Qualifying 2× AI video upscaling at PixelEnhance Labs">
+  <meta property="og:description" content="Two model candidates improved PSNR on held-out video frames. An eight-clip blinded review decided what shipped.">
+  <meta property="og:url" content="https://aabiro.github.io/work/pixelenhance-video-upscaling/">
+  <meta property="og:image" content="https://aabiro.github.io/og-image-portfolio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://aabiro.github.io/work/pixelenhance-video-upscaling/#article",
+    "mainEntityOfPage": "https://aabiro.github.io/work/pixelenhance-video-upscaling/",
+    "headline": "Qualifying 2× AI video upscaling at PixelEnhance Labs",
+    "description": "How PixelEnhance Labs uses a signed model registry, blinded visual reviews, and TensorRT canaries to choose and verify a 2× video upscaling release.",
+    "datePublished": "2026-12-16",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "@id": "https://aabiro.github.io/#person",
+      "name": "Aaryn Biro",
+      "url": "https://aabiro.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><a href="../../"><span class="mark" aria-hidden="true">AB</span>Aaryn Biro</a></header>
+  <main>
+    <article>
+      <header>
+        <p class="project">PixelEnhance Labs</p>
+        <h1>Qualifying 2× AI video upscaling at PixelEnhance Labs</h1>
+        <p class="lead">Two candidate models gained PSNR on held-out frames. Each tied the deployed model in a blinded comparison, so I kept the incumbent weights and qualified the release on the production render path.</p>
+      </header>
+
+      <h2>Make model promotion a separate decision</h2>
+      <p>The signed model manifest gives the API and GPU workers a versioned reference to the exact model files. That lets me qualify a runtime change and retain a known model version for rollback. I evaluate new weights on both held-out frames and blinded clips because frame metrics and playback answer different questions.</p>
+      <p>On 295 held-out REDS frames, the paid 2× candidate gained 0.0854 dB mean PSNR over its deployed weights. A second 2× variant gained 0.1191 dB against its own incumbent. Each candidate split the eight blinded comparisons four to four. Neither cleared the promotion gate.</p>
+
+      <h2>Verify the path users actually run</h2>
+      <p>Whole-frame inference and two tile configurations passed the release QA gate on all eight clips. Tile settings still affected runtime. At the measured 640×360 and 854×480 input sizes, 256-pixel tiles with 16-pixel overlap took 23–28% longer than 512-pixel tiles with 32-pixel overlap. That result applies to those test sizes and the benchmark GPU.</p>
+      <p>Staging exercised both the GPU service and native TensorRT with FBCNN artifact cleanup followed by upscaling. The production run exercised native TensorRT upscaling on an RTX 3060. Artifact cleanup was enabled only for the staging qualification.</p>
+
+      <h2>Production 2× canary</h2>
+      <dl class="results">
+        <div><dt>PSNR</dt><dd>32.80 dB</dd></div>
+        <div><dt>SSIM</dt><dd>0.9809</dd></div>
+        <div><dt>VMAF</dt><dd>84.48</dd></div>
+        <div><dt>Processing time</dt><dd>442 seconds</dd></div>
+      </dl>
+      <p>The December 2026 canary passed the quality thresholds, produced playable output, and settled 40 credits. These are render-size measurements for the approved production fixture. They describe the shipped path and are distinct from the candidate-versus-incumbent comparisons.</p>
+
+      <nav class="related" aria-label="Related work">
+        <a href="https://pixelenhancelabs.ai/">PixelEnhance Labs</a>
+        <a href="../xcelsior-serverless-inference/">Xcelsior serverless GPU inference</a>
+        <a href="../../year/">2026 engineering year in review</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

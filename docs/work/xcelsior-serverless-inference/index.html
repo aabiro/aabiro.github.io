@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval-gated serverless GPU inference at Xcelsior · Aaryn Biro</title>
+  <meta name="description" content="How Xcelsior binds serverless GPU inference to an approved spend cap, prevents duplicate jobs, and reconciles GPU billing in production.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://aabiro.github.io/work/xcelsior-serverless-inference/">
+  <link rel="icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../case-study.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aaryn Biro">
+  <meta property="og:title" content="Approval-gated serverless GPU inference at Xcelsior">
+  <meta property="og:description" content="How an approved spend cap, idempotent execution, and settlement fit together in a production GPU inference request.">
+  <meta property="og:url" content="https://aabiro.github.io/work/xcelsior-serverless-inference/">
+  <meta property="og:image" content="https://aabiro.github.io/og-image-portfolio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://aabiro.github.io/work/xcelsior-serverless-inference/#article",
+    "mainEntityOfPage": "https://aabiro.github.io/work/xcelsior-serverless-inference/",
+    "headline": "Approval-gated serverless GPU inference at Xcelsior",
+    "description": "How Xcelsior binds serverless GPU inference to an approved spend cap, prevents duplicate jobs, and reconciles GPU billing in production.",
+    "datePublished": "2026-12-16",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "@id": "https://aabiro.github.io/#person",
+      "name": "Aaryn Biro",
+      "url": "https://aabiro.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><a href="../../"><span class="mark" aria-hidden="true">AB</span>Aaryn Biro</a></header>
+  <main>
+    <article>
+      <header>
+        <p class="project">Xcelsior</p>
+        <h1>Approval-gated serverless GPU inference at Xcelsior</h1>
+        <p class="lead">An agent can propose a GPU inference run, a person can approve its maximum charge, and a retry can recover the original job without creating a second debit.</p>
+      </header>
+      <h2>Bind approval to the request</h2>
+      <p>A GPU inference request has three different milestones. A person approves the spend, a worker runs the model, and the wallet settles the result. I made the approval specific to the input and the maximum amount. Editing an approved request requires a new approval, and execution checks the approval before allocating capacity.</p>
+      <p>The preset pins the model revision and container image so the worker runs the approved version. The service consumes the approval and enqueues the job in one database transaction. A retry returns the previously created invocation, which matters when a client loses the response after submission.</p>
+
+      <h2>Reconcile the charge against the wallet</h2>
+      <p>The worker records usage for its attempt. The final receipt reconciles that usage with the wallet debit, so a completed model response and a settled charge can each be verified. In a separate failed attempt during the same exercise, I checked that the refund covered the full debit.</p>
+
+      <h2>What the production run showed</h2>
+      <dl class="results">
+        <div><dt>Metered GPU time</dt><dd>4 seconds</dd></div>
+        <div><dt>Settled charge</dt><dd>CAD $0.0475</dd></div>
+        <div><dt>Approved maximum</dt><dd>CAD $1.00</dd></div>
+        <div><dt>Charged attempts after replay</dt><dd>1</dd></div>
+      </dl>
+      <p>The December 2026 smoke test used Qwen3-8B-AWQ on a prewarmed NVIDIA L4. It returned the expected output, the wallet debit matched the receipt exactly, and replay returned the same job. These figures describe one execution. The GPU time is a billing measurement, and the test did not measure cold-start performance.</p>
+
+      <nav class="related" aria-label="Related work">
+        <a href="https://xcelsior.ca/">Xcelsior</a>
+        <a href="https://github.com/aabiro/xcelsior">Xcelsior source</a>
+        <a href="../pixelenhance-video-upscaling/">PixelEnhance video upscaling</a>
+        <a href="../../year/">2026 engineering year in review</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

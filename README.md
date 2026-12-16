@@ -79,10 +79,14 @@ This used to deploy through Actions, with `actions/upload-pages-artifact` and
 account's Actions and artifact storage were locked by billing (Oct-Nov 2026);
 it needs no artifact storage and keeps the same URL.
 
-`.github/workflows/github-pages.yml` verifies rather than deploys: it rebuilds
-the site on a GitHub-hosted runner and fails if the committed `docs/` differs
-from a fresh build, which is the only thing that catches a stale `docs/`. The
-site is live either way.
+`.github/workflows/github-pages.yml` rebuilds the site on an ephemeral,
+sandboxed runner on Tower and compares it with the committed `docs/`. The
+built-in Pages workflow publishes from the branch independently. From the
+Xcelsior checkout on Tower, start the verifier for one queued job:
+
+```sh
+XCELSIOR_CI_REPO=aabiro/aabiro.github.io ./api/scripts/ci-runner/run-runner.sh
+```
 
 Check out the live site at:
 

@@ -175,7 +175,10 @@ def _tags(tags) -> str:
 
 
 def _render_work(data: dict) -> str:
-    parts = []
+    parts = [
+        '<ul><li><a href="work/xcelsior-serverless-inference/">Xcelsior serverless GPU inference</a></li>'
+        '<li><a href="work/pixelenhance-video-upscaling/">PixelEnhance video upscaling</a></li></ul>'
+    ]
     for s in data.get("caseStudies") or []:
         outcomes = "".join(f"<li>{_e(o)}</li>" for o in s.get("outcomes", []))
         parts.append(

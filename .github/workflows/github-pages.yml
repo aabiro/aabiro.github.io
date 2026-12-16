@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, sandboxed]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -35,6 +35,7 @@ jobs:
           # check_sitemap_lastmod.py dates the site by the last commit touching
           # its sources; a shallow clone would date it by HEAD instead.
           fetch-depth: 0
+          persist-credentials: false
       - name: Assemble the site into a scratch directory
         # The resume PDF is not rebuilt here: its line breaks depend on the fonts
         # of the machine that converts it, so the committed PDF exported from the
@@ -49,6 +50,8 @@ jobs:
           test -f assets/Aaryn_Biro_Resume.pdf
           test -f favicon.png
           test -f year/index.html
+          test -f work/xcelsior-serverless-inference/index.html
+          test -f work/pixelenhance-video-upscaling/index.html
           test -f assets/engineering-beyond-the-application-short-edition.pdf
           test -f .nojekyll
           grep -q 'application/ld+json' index.html
