@@ -14,11 +14,9 @@ SEO_HEAD = """<title>Aaryn Biro - Principal Engineer &amp; Founder</title>
 
   <!-- Primary SEO -->
   <meta name="description"
-    content="Aaryn Biro is a founder and principal engineer specialising in GPU compute orchestration, AI media pipelines, and production-grade backend systems.">
-  <meta name="keywords"
-    content="Aaryn Biro, software engineer, GPU compute, AI media, backend, platform engineering, founder">
+    content="Aaryn Biro builds GPU compute platforms, AI media systems, and production software. Explore his projects, engineering experience, and year in review.">
   <meta name="author" content="Aaryn Biro">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://aabiro.github.io/">
 
   <!-- Theme -->
@@ -30,20 +28,20 @@ SEO_HEAD = """<title>Aaryn Biro - Principal Engineer &amp; Founder</title>
   <meta property="og:site_name" content="Aaryn Biro">
   <meta property="og:title" content="Aaryn Biro - Principal Engineer &amp; Founder">
   <meta property="og:description"
-    content="Principal engineer and founder specializing in GPU compute orchestration, AI media pipelines, backend systems, and high-performance product engineering.">
-  <meta property="og:image" content="https://aabiro.github.io/og-image.jpg">
+    content="Founder and principal engineer building GPU compute platforms, AI media pipelines, and production systems.">
+  <meta property="og:image" content="https://aabiro.github.io/og-image-portfolio.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aaryn Biro - Principal Engineer &amp; Founder">
+  <meta property="og:image:alt" content="Portrait of Aaryn Biro, Principal Engineer &amp; Founder. GPU compute, AI media, and production systems.">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aaryn Biro - Principal Engineer &amp; Founder">
   <meta name="twitter:description"
-    content="Principal engineer and founder building production-grade GPU compute, AI media, and full-stack platform systems.">
-  <meta name="twitter:image" content="https://aabiro.github.io/og-image.jpg">
-  <meta name="twitter:image:alt" content="Aaryn Biro - Principal Engineer &amp; Founder">
+    content="Founder and principal engineer building GPU compute platforms, AI media pipelines, and production systems.">
+  <meta name="twitter:image" content="https://aabiro.github.io/og-image-portfolio.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Aaryn Biro, Principal Engineer &amp; Founder. GPU compute, AI media, and production systems.">
 
   <!-- iOS / PWA -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -67,6 +65,7 @@ SEO_HEAD = """<title>Aaryn Biro - Principal Engineer &amp; Founder</title>
         "@id": "https://aabiro.github.io/#person",
         "name": "Aaryn Biro",
         "url": "https://aabiro.github.io/",
+        "image": "https://aabiro.github.io/assets/aaryn-biro.jpg",
         "jobTitle": "Principal Engineer & Founder",
         "email": "mailto:aaryn.alexander@gmail.com",
         "description": "Principal engineer and founder specializing in GPU compute orchestration, AI media pipelines, backend systems, and product engineering.",
@@ -93,10 +92,20 @@ SEO_HEAD = """<title>Aaryn Biro - Principal Engineer &amp; Founder</title>
         "@type": "WebSite",
         "@id": "https://aabiro.github.io/#website",
         "url": "https://aabiro.github.io/",
-        "name": "Aaryn Biro Portfolio",
+        "name": "Aaryn Biro",
+        "alternateName": "Aaryn Biro Portfolio",
         "description": "Professional portfolio for Aaryn Biro - principal engineer and founder.",
         "publisher": { "@id": "https://aabiro.github.io/#person" },
         "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://aabiro.github.io/#profile",
+        "url": "https://aabiro.github.io/",
+        "name": "Aaryn Biro - Principal Engineer & Founder",
+        "isPartOf": { "@id": "https://aabiro.github.io/#website" },
+        "mainEntity": { "@id": "https://aabiro.github.io/#person" },
+        "primaryImageOfPage": "https://aabiro.github.io/assets/aaryn-biro.jpg"
       },
       {
         "@type": "CreativeWork",

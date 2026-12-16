@@ -274,7 +274,13 @@ def render(template: str) -> str:
     name = (_static_texts(hero_markup, "h1") or ["Aaryn Biro"])[0]
     hero_paras = _static_texts(hero_markup, "p")
 
-    out = ['<main id="static-profile">', "<header>", f"<h1>{_e(name)}</h1>"]
+    out = [
+        '<main id="static-profile">',
+        "<header>",
+        '<img class="sp-portrait" src="assets/aaryn-biro.jpg" '
+        f'width="400" height="489" alt="Portrait of {_e(name)}">',
+        f"<h1>{_e(name)}</h1>",
+    ]
     out += [f"<p>{_e(p)}</p>" for p in hero_paras[:2]]
     out.append(
         '<p class="sp-links">'
@@ -323,6 +329,7 @@ def render(template: str) -> str:
 STYLE = """<style>
     #__bundler_loading:empty { display: none; }
     #static-profile { width: 100%; max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; color: #111312; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    #static-profile .sp-portrait { float: right; width: min(26%, 120px); height: auto; margin: 0 0 16px 16px; border-radius: 8px; }
     #static-profile h1 { font-size: 40px; line-height: 1.1; }
     #static-profile h2 { margin-top: 40px; font-size: 24px; }
     #static-profile h3 { margin-top: 20px; font-size: 18px; }

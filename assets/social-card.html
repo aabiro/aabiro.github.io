@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Aaryn Biro · Social card</title>
+<style>
+  @font-face {
+    font-family: Inter;
+    src: url("inter.woff2") format("woff2");
+    font-weight: 400 900;
+  }
+
+  :root {
+    --paper: #fafaf8;
+    --ink: #111312;
+    --muted: #4a534c;
+    --teal: #0f766e;
+    --rule: #dde2dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 374px;
+    gap: 60px;
+    width: 1200px;
+    height: 630px;
+    padding: 64px 68px;
+    background:
+      linear-gradient(37deg, transparent 83%, #0f766e0b 83%, #0f766e0b 87%, transparent 87%),
+      linear-gradient(#0f302e08 1px, transparent 1px) -1px -1px / 36px 36px,
+      linear-gradient(90deg, #0f302e08 1px, transparent 1px) -1px -1px / 36px 36px,
+      var(--paper);
+  }
+
+  .identity {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 13px 0 16px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 23px;
+    font-weight: 650;
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .intro { align-self: center; }
+
+  h1 {
+    margin: 0;
+    font-size: 110px;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -.048em;
+  }
+
+  .role {
+    margin: 20px 0 0;
+    color: var(--teal);
+    font-size: 36px;
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -.026em;
+  }
+
+  .focus {
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -.025em;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--rule);
+    border-radius: 13px;
+    box-shadow: 0 18px 34px -24px #11131250;
+  }
+</style>
+<main>
+  <div class="identity">
+    <header><span class="monogram" aria-hidden="true">AB</span> aabiro.github.io</header>
+    <div class="intro">
+      <h1>Aaryn Biro</h1>
+      <p class="role">Principal Engineer &amp; Founder</p>
+    </div>
+    <p class="focus">GPU compute, AI media,<br>and production systems.</p>
+  </div>
+  <img src="headshot.JPG" alt="Portrait of Aaryn Biro">
+</main>
+</html>

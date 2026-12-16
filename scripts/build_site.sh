@@ -27,15 +27,17 @@ cp "$ROOT/web/manifest.json" "$SITE/manifest.json"
 # 3. Crawler + social assets.
 cp "$ROOT/web/robots.txt" "$SITE/robots.txt"
 cp "$ROOT/web/sitemap.xml" "$SITE/sitemap.xml"
-cp "$ROOT/web/og-image.jpg" "$SITE/og-image.jpg"
+# Keep serving the old path for previously shared links.
+cp "$ROOT/web/og-image.jpg" "$ROOT/web/og-image-portfolio.jpg" "$SITE/"
 
 # 4. Agent-readable assets.
 cp "$ROOT/llms.txt" "$SITE/llms.txt"
 cp "$ROOT/.well-known/agent.json" "$SITE/.well-known/agent.json"
 cp "$ROOT/assets/github_contributions.json" "$SITE/github-contributions.json"
 
-# 5. Downloadable resume (referenced by the page's download button).
+# 5. Downloadable resume and the portrait referenced by search metadata.
 cp "$ROOT/assets/Aaryn_Biro_Resume.pdf" "$SITE/assets/Aaryn_Biro_Resume.pdf"
+cp "$ROOT/assets/headshot.JPG" "$SITE/assets/aaryn-biro.jpg"
 
 # 5b. The short edition of the year in review (a five-page PDF).
 cp "$ROOT/assets/engineering-beyond-the-application-short-edition.pdf" "$SITE/assets/engineering-beyond-the-application-short-edition.pdf"
