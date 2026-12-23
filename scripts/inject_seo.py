@@ -112,9 +112,9 @@ SEO_HEAD = """<title>Aaryn Biro - Principal Engineer &amp; Founder</title>
         "@id": "https://aabiro.github.io/#xcelsior",
         "name": "Xcelsior",
         "url": "https://xcelsior.ca",
-        "description": "Distributed GPU workload orchestration platform with secure worker admission, scheduling, billing, and Canadian data sovereignty.",
+        "description": "GPU rental marketplace for developers and AI agents, with admission-gated hosts, one published rate per GPU model, per-second billing, and serverless inference.",
         "creator": { "@id": "https://aabiro.github.io/#person" },
-        "keywords": ["GPU orchestration", "FastAPI", "PostgreSQL", "marketplace", "PIPEDA"],
+        "keywords": ["GPU orchestration", "FastAPI", "PostgreSQL", "marketplace", "MCP"],
         "dateCreated": "2025"
       },
       {
