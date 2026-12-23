@@ -28,15 +28,15 @@ Do not use this channel for generic recruiting blasts or unsolicited sales outre
 
 ### Xcelsior (distributed GPU compute)
 
-Canadian-first GPU workload orchestration: admission-gated workers, private mesh
-networking, container isolation, scheduling, billing, Stripe Connect marketplace,
-PIPEDA-oriented privacy controls, and developer-facing APIs.
+Global GPU rental marketplace, built in Canada: admission-gated workers, private mesh
+networking, container isolation, scheduling, per-second billing at one published rate
+per GPU model, provider payouts, and developer-facing APIs.
 
 - **Site**: https://xcelsior.ca
 - **Stack**: Python 3.12, FastAPI, PostgreSQL, Headscale mesh, Docker + gVisor
 - **Agent docs**: https://xcelsior.ca/llms.txt
-- **MCP**: https://xcelsior.ca/mcp (Streamable HTTP, OAuth bearer tokens)
-- **Roles**: GPU orchestration, secure workers, spot pricing, serverless inference
+- **MCP**: https://mcp.xcelsior.ca/mcp (Streamable HTTP, OAuth); setup guide at https://xcelsior.ca/mcp
+- **Roles**: GPU orchestration, secure workers, published per-model pricing, serverless inference
 
 ### PixelEnhance Labs (AI media platform)
 

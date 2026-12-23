@@ -57,7 +57,7 @@ Founder and principal engineer building GPU compute platforms, Next.js interface
 
 ## Selected projects
 
-- **Xcelsior** - GPU compute marketplace with secure workers, spot pricing, serverless inference, PIPEDA-oriented controls ([xcelsior.ca](https://xcelsior.ca))
+- **Xcelsior** - GPU rental marketplace with admission-gated hosts, one published rate per GPU model, serverless inference, and an MCP server for AI agents ([xcelsior.ca](https://xcelsior.ca))
 - **PixelEnhance Labs** - AI media platform with 763+ model registry, hybrid cloud GPU routing
 - **pxl-registry** - Canonical ONNX/CoreML/TensorRT model registry with B2 cold-archive variants
 

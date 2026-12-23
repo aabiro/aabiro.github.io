@@ -35,8 +35,8 @@
       "role": "founder",
       "url": "https://xcelsior.ca",
       "llms_txt": "https://xcelsior.ca/llms.txt",
-      "mcp": "https://xcelsior.ca/mcp",
-      "summary": "Distributed GPU workload orchestration with Canadian data sovereignty, marketplace billing, and secure worker admission.",
+      "mcp": "https://mcp.xcelsior.ca/mcp",
+      "summary": "GPU rental marketplace for developers and AI agents: admission-gated hosts, one published rate per GPU model, per-second billing, and serverless inference.",
       "stack": ["Python", "FastAPI", "PostgreSQL", "Headscale", "Docker", "gVisor", "Next.js"]
     },
     {
